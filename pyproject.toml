@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a6700-webcam"
+version = "1.0.0"
+description = "Use a Sony a6700 as a wireless webcam on Windows: its own virtual camera, over the camera's Wi-Fi or your network"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "bleak>=0.22",
+    "numpy>=1.24",
+    "opencv-python>=4.8",
+    "pyvirtualcam>=0.11",
+]
+classifiers = ["Operating System :: Microsoft :: Windows", "Programming Language :: Python :: 3",
+               "License :: OSI Approved :: MIT License"]
+
+[project.urls]
+Homepage = "https://github.com/Flatterland/sony-a6700-webcam"
+
+[project.scripts]
+a6700-webcam = "a6700_webcam.app:main"
+
+[project.gui-scripts]
+a6700-webcam-ui = "a6700_webcam.ui:main"
+
+[tool.setuptools]
+packages = ["a6700_webcam"]
+
+[tool.setuptools.package-data]
+a6700_webcam = ["bin/x64/*.dll", "bin/x86/*.dll", "bin/*.txt"]
